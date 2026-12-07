@@ -10,8 +10,8 @@
 - **Live Portal**: [https://pjrpjr.github.io/fork-any-industry/](https://pjrpjr.github.io/fork-any-industry/)
 - **Glama Registry & MCP Inspector**: [https://glama.ai/mcp/servers/pjrpjr/fork-any-industry](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry)
 - **Official MCP Registry**: [`io.github.pjrpjr/fork-any-industry`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/latest)
-- **Container Image (GHCR)**: `ghcr.io/pjrpjr/fork-any-industry:1.0.2`
-- **Release v1.0.2**: [https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2](https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2)
+- **Container Image (GHCR)**: `ghcr.io/pjrpjr/fork-any-industry:1.0.3`
+- **Release v1.0.3**: [https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.3](https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.3)
 - **Live Base Mainnet USDC x402 API**: [`fork_any_industry_cleanroom_live`](https://store-v2.206.189.67.53.sslip.io/card/fork_any_industry_cleanroom_live) (`$0.3500` · Base USDC `eip155:8453`)
 
 ---
@@ -44,7 +44,7 @@ python3 -I server.py --host 127.0.0.1 --port 8080 --db ./openstatus.db --api-key
 ### 2. Install & Compile Any Public OpenAPI / GraphQL Spec
 
 ```bash
-pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.2
+pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.3
 
 # Compile OpenStatus preset into a fresh zero-dep bundle + receipt
 fork-any-industry fork --preset openstatus --min-sequences 500 --out ./my-openstatus-fork

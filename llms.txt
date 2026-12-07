@@ -4,8 +4,8 @@
 
 - Homepage: https://pjrpjr.github.io/fork-any-industry/
 - Repository: https://github.com/pjrpjr/fork-any-industry
-- Install: `pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.2`
-- Container (GHCR): `ghcr.io/pjrpjr/fork-any-industry:1.0.2`
+- Install: `pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.3`
+- Container (GHCR): `ghcr.io/pjrpjr/fork-any-industry:1.0.3`
 - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/latest
 - Glama Listing: https://glama.ai/mcp/servers/pjrpjr/fork-any-industry
 - MCP Stdio Command: `fork-any-industry-mcp`

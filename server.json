@@ -3,17 +3,27 @@
   "name": "io.github.pjrpjr/fork-any-industry",
   "title": "Fork-AnyIndustry Clean-Room Protocol Fork & TCO Compiler",
   "description": "Zero-dep OpenAPI/GraphQL clean-room fork compiler, L* learner, migrator & TCO verifier.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "websiteUrl": "https://pjrpjr.github.io/fork-any-industry/",
   "repository": {
     "url": "https://github.com/pjrpjr/fork-any-industry",
     "source": "github",
     "id": "1487141317"
   },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/fork_any_industry_live_deployer_v2/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/mcp"
+    }
+  ],
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/fork-any-industry:1.0.2",
+      "identifier": "ghcr.io/pjrpjr/fork-any-industry:1.0.3",
       "transport": {
         "type": "stdio"
       }
