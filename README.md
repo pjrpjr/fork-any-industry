@@ -12,7 +12,7 @@
 - **Official MCP Registry**: [`io.github.pjrpjr/fork-any-industry`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/latest)
 - **Container Image (GHCR)**: `ghcr.io/pjrpjr/fork-any-industry:1.0.2`
 - **Release v1.0.2**: [https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2](https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2)
-- **Live Base Mainnet USDC x402 API**: [`cleanroom_protocol_fork_equivalence_verifier_live`](https://store-v2.206.189.67.53.sslip.io/card/cleanroom_protocol_fork_equivalence_verifier_live)
+- **Live Base Mainnet USDC x402 API**: [`fork_any_industry_cleanroom_live`](https://store-v2.206.189.67.53.sslip.io/card/fork_any_industry_cleanroom_live) (`$0.3500` · Base USDC `eip155:8453`)
 
 ---
 
@@ -44,7 +44,7 @@ python3 -I server.py --host 127.0.0.1 --port 8080 --db ./openstatus.db --api-key
 ### 2. Install & Compile Any Public OpenAPI / GraphQL Spec
 
 ```bash
-pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.0
+pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.2
 
 # Compile OpenStatus preset into a fresh zero-dep bundle + receipt
 fork-any-industry fork --preset openstatus --min-sequences 500 --out ./my-openstatus-fork
@@ -87,9 +87,9 @@ Tools exposed over JSON-RPC 2.0 (`2024-11-05`):
 ### 4. Live Base Mainnet USDC x402 Composite Oracle
 
 ```bash
-curl -sS -X POST https://store-v2.206.189.67.53.sslip.io/use/cleanroom_protocol_fork_equivalence_verifier_live \
+curl -sS -X POST https://store-v2.206.189.67.53.sslip.io/x402/use/fork_any_industry_cleanroom_live \
   -H "Content-Type: application/json" \
-  -d '{"inputs":{"preset":"openstatus","seat_count":25,"min_sequences":100,"include_tsa":true}}'
+  -d '{"input":{"preset":"openstatus","seat_count":25,"min_sequences":100,"include_tsa":true}}'
 ```
 
 ## Clean-Room & Security Guarantees

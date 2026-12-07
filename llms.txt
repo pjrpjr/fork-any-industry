@@ -4,9 +4,13 @@
 
 - Homepage: https://pjrpjr.github.io/fork-any-industry/
 - Repository: https://github.com/pjrpjr/fork-any-industry
-- Install: `pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.0`
+- Install: `pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.2`
+- Container (GHCR): `ghcr.io/pjrpjr/fork-any-industry:1.0.2`
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/latest
+- Glama Listing: https://glama.ai/mcp/servers/pjrpjr/fork-any-industry
 - MCP Stdio Command: `fork-any-industry-mcp`
-- Live x402 Composite Oracle: https://store-v2.206.189.67.53.sslip.io/use/cleanroom_protocol_fork_equivalence_verifier_live
+- Live x402 Composite Oracle (Base USDC): https://store-v2.206.189.67.53.sslip.io/x402/use/fork_any_industry_cleanroom_live
+- Live Card Metadata: https://store-v2.206.189.67.53.sslip.io/card/fork_any_industry_cleanroom_live
 - Precompiled MIT Drop-In Forks:
   - `bundles/openstatus-cleanroom` (98.80% TCO collapse, 500/500 equivalence)
   - `bundles/svix-cleanroom` (98.78% TCO collapse, 500/500 equivalence)
