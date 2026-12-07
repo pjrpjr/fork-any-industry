@@ -28,4 +28,7 @@ jobs:
             (cd "bundles/$b" && python3 -I -m unittest discover -s tests -v)
           done
       - name: Verify CLI live kernel smoke in isolated Python mode
-        run: PYTHONPATH=src python3 -I -m fork_any_industry.cli --version && PYTHONPATH=src python3 -I -m fork_any_industry.cli lstar-bench
+        run: |
+          python3 -I -c "import sys; sys.path.insert(0, 'src'); from fork_any_industry.cli import main; raise SystemExit(main(['--version']))"
+          python3 -I -c "import sys; sys.path.insert(0, 'src'); from fork_any_industry.cli import main; raise SystemExit(main(['lstar-bench']))"
+          python3 -I -c "import sys; sys.path.insert(0, 'src'); from fork_any_industry.cli import main; raise SystemExit(main(['fork', '--preset', 'openstatus', '--min-sequences', '50']))" > /dev/null
