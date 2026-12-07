@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/fork-any-industry",
   "title": "Fork-AnyIndustry Clean-Room Protocol Fork & TCO Compiler",
-  "description": "Zero-dependency OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, bidirectional migrator, and SaaS TCO collapse MCP server.",
-  "version": "1.0.1",
+  "description": "Zero-dep OpenAPI/GraphQL clean-room fork compiler, L* learner, migrator & TCO verifier.",
+  "version": "1.0.2",
   "websiteUrl": "https://pjrpjr.github.io/fork-any-industry/",
   "repository": {
     "url": "https://github.com/pjrpjr/fork-any-industry",
@@ -13,7 +13,7 @@
   "packages": [
     {
       "registryType": "oci",
-      "identifier": "ghcr.io/pjrpjr/fork-any-industry:1.0.1",
+      "identifier": "ghcr.io/pjrpjr/fork-any-industry:1.0.2",
       "transport": {
         "type": "stdio"
       }

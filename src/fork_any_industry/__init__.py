@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from . import live_kernel, lstar_cleanroom, lstar_protocols, pain_predator
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = [
     "__version__",
