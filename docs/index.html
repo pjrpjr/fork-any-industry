@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fork-AnyIndustry — Clean-Room Protocol Compiler &amp; SaaS TCO Collapse Engine</title>
+<meta name="description" content="Zero-dependency clean-room OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, bidirectional migrator, and verifiable 98.8%-99.6% SaaS TCO collapse.">
+<style>
+:root {
+  --bg: #FBFBF8;
+  --bg2: #F3F3EF;
+  --card: #FFFFFF;
+  --ink: #10110F;
+  --ink2: rgba(16, 17, 15, .66);
+  --ink3: rgba(16, 17, 15, .46);
+  --line: rgba(16, 17, 15, .10);
+  --line2: rgba(16, 17, 15, .06);
+  --acc: #118453;
+  --acc-soft: rgba(17, 132, 83, .10);
+  --acc2: #3DDC97;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  --w: 1280px;
+  --pad: 48px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button, input, select { font: inherit; color: inherit; }
+code, pre { font-family: var(--mono); }
+.tnum { font-variant-numeric: tabular-nums; }
+.wrap { width: min(var(--w), 100% - 48px); margin: 0 auto; padding: 0 var(--pad); border-inline: 1px solid var(--line); position: relative; }
+.sec { position: relative; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.sec > .wrap { padding-top: 72px; padding-bottom: 72px; }
+.sec::before, .sec::after {
+  content: ""; position: absolute; top: -4px; width: 7px; height: 7px; z-index: 2; pointer-events: none;
+  background: linear-gradient(var(--ink3), var(--ink3)) 50%/100% 1px no-repeat, linear-gradient(var(--ink3), var(--ink3)) 50%/1px 100% no-repeat;
+}
+.sec::before { left: calc(50% - min(var(--w), 100% - 48px) / 2 - 3.5px); }
+.sec::after { right: calc(50% - min(var(--w), 100% - 48px) / 2 - 3.5px); }
+.tint { background: var(--bg2); }
+.dark {
+  background: #0B0C0B; color: #F3F3EF;
+  --line: rgba(255, 255, 255, .12); --line2: rgba(255, 255, 255, .07);
+  --ink2: rgba(243, 243, 239, .72); --ink3: rgba(243, 243, 239, .48); --acc: var(--acc2);
+}
+header.nav { position: sticky; top: 0; z-index: 40; background: rgba(251, 251, 248, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.02em; font-size: 15px; }
+.nav-links { display: flex; align-items: center; gap: 20px; font-size: 13.5px; color: var(--ink2); }
+.nav-links a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 38px; padding: 0 15px; border-radius: 9px; font-weight: 500; font-size: 13.5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; transition: border-color .18s var(--ease), background .18s var(--ease); }
+.btn:hover { border-color: var(--ink3); }
+.btn.pri { background: var(--acc); border-color: var(--acc); color: #FFFFFF; }
+.btn.pri:hover { filter: brightness(1.06); }
+.btn.sm { height: 32px; padding: 0 11px; font-size: 12.5px; border-radius: 7px; }
+.lab { font: 11px/1.2 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+h1 { font-size: clamp(36px, 5vw, 64px); line-height: 1.03; letter-spacing: -.042em; }
+h2 { font-size: clamp(26px, 3.6vw, 44px); line-height: 1.06; letter-spacing: -.035em; }
+h1 em, h2 em { font-style: normal; color: var(--acc); }
+h3 { font-size: 18px; line-height: 1.3; font-weight: 500; letter-spacing: -.015em; }
+.lead { color: var(--ink2); font-size: 16.5px; line-height: 1.55; max-width: 660px; margin: 0; }
+.hero { padding-top: 64px; padding-bottom: 64px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font: 12px/1 var(--mono); color: var(--ink2); }
+.dot { width: 7px; height: 7px; border-radius: 999px; background: var(--acc); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.install-box { margin-top: 18px; display: inline-flex; align-items: center; gap: 12px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--card); font: 12.5px/1.4 var(--mono); max-width: 100%; overflow-x: auto; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px; }
+.dark .card { background: #141614; }
+.metric { font-size: 32px; font-weight: 500; letter-spacing: -.03em; color: var(--acc); line-height: 1.1; }
+.sub { font-size: 13px; color: var(--ink2); margin-top: 6px; }
+.table-wrap { margin-top: 24px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line2); }
+th { font: 11px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink3); background: var(--bg2); }
+tr:last-child td { border-bottom: none; }
+.badge-ok { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--acc-soft); color: var(--acc); font: 11.5px/1.4 var(--mono); font-weight: 500; }
+pre.code { margin: 14px 0 0; padding: 16px; border-radius: 10px; border: 1px solid var(--line); background: #10110F; color: #F3F3EF; overflow-x: auto; font: 12.5px/1.55 var(--mono); }
+.calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field label { font: 11.5px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--ink2); }
+.field input, .field select { height: 38px; padding: 0 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+@media (max-width: 960px) {
+  :root { --pad: 20px; }
+  .grid-4, .grid-3, .calc-grid { grid-template-columns: 1fr; }
+  .nav-links .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#" class="brand">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5.5" stroke="#10110F" stroke-width="1.6"/>
+        <path d="M7.5 16.5V7.5h8.5M7.5 12h6.2" stroke="#118453" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Fork-AnyIndustry</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#benchmarks" class="hide-sm" data-i18n="nav_bench">Benchmarks</a>
+      <a href="#bundles" class="hide-sm" data-i18n="nav_bundles">Drop-In Forks</a>
+      <a href="#x402" class="hide-sm" data-i18n="nav_api">x402 API</a>
+      <a href="#calculator" class="hide-sm" data-i18n="nav_calc">TCO Calculator</a>
+      <a href="https://github.com/pjrpjr/fork-any-industry" target="_blank" rel="noopener">GitHub</a>
+      <button type="button" id="langToggle" class="btn sm">ZH</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sec">
+    <div class="wrap hero">
+      <div class="pill"><span class="dot"></span><span data-i18n="pill">Pure Python 3 Stdlib · MIT Clean-Room · 500/500 Equivalence Verified</span></div>
+      <h1 style="margin-top:18px" data-i18n="hero_h1">Clean-room protocol forks.<br><em>Zero SaaS lock-in.</em></h1>
+      <p class="lead" style="margin-top:18px" data-i18n="hero_lead">
+        Ingest public OpenAPI 3.1/3.0, Swagger 2.0, or GraphQL SDL specifications and public pricing pages.
+        Synthesize zero-dependency SQLite WAL servers, bidirectional JSON/CSV migrators, 500-sequence stateful
+        differential equivalence proofs, and RFC-8785 JCS TCO collapse receipts.
+      </p>
+      <div class="cta-row">
+        <a href="#bundles" class="btn pri" data-i18n="cta_bundles">Run OpenStatus / Svix / Keygen Forks</a>
+        <a href="#x402" class="btn" data-i18n="cta_x402">Call Base USDC x402 Oracle ($0.35)</a>
+        <a href="https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.0" class="btn" target="_blank" rel="noopener">Release v1.0.0</a>
+      </div>
+      <div class="install-box">
+        <code id="pipCmd">pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.0</code>
+        <button type="button" class="btn sm" id="copyPipBtn">Copy</button>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="metric tnum">99.17%</div>
+          <div class="sub" data-i18n="m1">Mean TCO collapse across 5 audited incumbents ($51,408/yr to $360/yr)</div>
+        </div>
+        <div class="card">
+          <div class="metric tnum">500 / 500</div>
+          <div class="sub" data-i18n="m2">100.0% stateful equivalence on OpenStatus, Svix, Keygen, FormAPI, Polar &amp; Linear</div>
+        </div>
+        <div class="card">
+          <div class="metric tnum">0 Deps</div>
+          <div class="sub" data-i18n="m3">Synthesized bundles pass AST inspection and run directly under python3 -I</div>
+        </div>
+        <div class="card">
+          <div class="metric tnum">0 / 13,200</div>
+          <div class="sub" data-i18n="m4">Active Mealy L* + Chow W-Method mismatches across 6 RFC reference protocols</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="bundles">
+    <div class="wrap">
+      <div class="lab" data-i18n="sec_bundles_lab">01 · Ready-to-Deploy Drop-In Clean-Room Forks (MIT)</div>
+      <h2 style="margin-top:10px" data-i18n="sec_bundles_h2">Replace $500-$1,499/mo SaaS APIs <em>in one command.</em></h2>
+      <p class="lead" style="margin-top:12px" data-i18n="sec_bundles_lead">
+        Each bundle includes a standalone stdlib HTTP server, SQLite WAL persistence, Idempotency-Key &amp; ETag concurrency,
+        CSV/JSON migration with formula-injection neutralization, Dockerfile, and isolated unit tests.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="lab">incident_status_page</div>
+          <h3 style="margin-top:6px">openstatus-cleanroom</h3>
+          <p class="sub">Replaces OpenStatus Scale ($500/mo) and Statuspage ($1,499/mo). 11 entities, 39 endpoints, 500/500 sequences (100%).</p>
+          <div style="margin-top:12px"><span class="badge-ok">98.80% - 99.60% TCO Collapse</span></div>
+          <pre class="code">cd bundles/openstatus-cleanroom
+python3 -I server.py --port 8080</pre>
+        </div>
+        <div class="card">
+          <div class="lab">webhook_relay</div>
+          <h3 style="margin-top:6px">svix-cleanroom</h3>
+          <p class="sub">Replaces Svix Professional ($490/mo). 21 entities, 120 endpoints, HMAC retries, 500/500 sequences (100%).</p>
+          <div style="margin-top:12px"><span class="badge-ok">98.78% TCO Collapse</span></div>
+          <pre class="code">cd bundles/svix-cleanroom
+python3 -I server.py --port 8081</pre>
+        </div>
+        <div class="card">
+          <div class="lab">license_entitlement</div>
+          <h3 style="margin-top:6px">keygen-cleanroom</h3>
+          <p class="sub">Replaces Keygen SLA ($995/mo). 15 entities, 111 endpoints, 0-bit CSV/JSON migration, 500/500 sequences (100%).</p>
+          <div style="margin-top:12px"><span class="badge-ok">99.40% TCO Collapse</span></div>
+          <pre class="code">cd bundles/keygen-cleanroom
+python3 -I server.py --port 8082</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="benchmarks">
+    <div class="wrap">
+      <div class="lab" data-i18n="sec_bench_lab">02 · Verified Differential Equivalence &amp; TCO Ledger</div>
+      <h2 style="margin-top:10px" data-i18n="sec_bench_h2">Every claim backed by <em>stateful falsification.</em></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Target Spec</th>
+              <th>Format</th>
+              <th>Ops</th>
+              <th>Sequences</th>
+              <th>Equivalence</th>
+              <th>Fake-200 Traps</th>
+              <th>Incumbent / Yr</th>
+              <th>TCO Collapse</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>OpenStatus</strong></td><td>OpenAPI 3.0</td><td class="tnum">39</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">1,268 / 1,268</td><td class="tnum">$6,000</td><td class="tnum"><strong>98.80%</strong></td></tr>
+            <tr><td><strong>Svix</strong></td><td>OpenAPI 3.1</td><td class="tnum">120</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">1,391 / 1,391</td><td class="tnum">$5,880</td><td class="tnum"><strong>98.78%</strong></td></tr>
+            <tr><td><strong>Keygen</strong></td><td>OpenAPI 3.1</td><td class="tnum">111</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">1,346 / 1,346</td><td class="tnum">$11,940</td><td class="tnum"><strong>99.40%</strong></td></tr>
+            <tr><td><strong>FormAPI</strong></td><td>OpenAPI 3.0</td><td class="tnum">35</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">1,128 / 1,128</td><td class="tnum">-</td><td class="tnum">100% AST 0-Dep</td></tr>
+            <tr><td><strong>Polar</strong></td><td>OpenAPI 3.1</td><td class="tnum">120</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">798 / 798</td><td class="tnum">-</td><td class="tnum">100% AST 0-Dep</td></tr>
+            <tr><td><strong>Linear</strong> (50 seats)</td><td>GraphQL SDL</td><td class="tnum">120</td><td class="tnum">500 / 500</td><td><span class="badge-ok">100.00%</span></td><td class="tnum">500 / 500</td><td class="tnum">$9,600</td><td class="tnum"><strong>99.25%</strong></td></tr>
+            <tr><td><strong>Statuspage</strong></td><td>HTML/JSON-LD</td><td class="tnum">-</td><td class="tnum">-</td><td><span class="badge-ok">P-256 Verified</span></td><td class="tnum">-</td><td class="tnum">$17,988</td><td class="tnum"><strong>99.60%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tint" id="calculator">
+    <div class="wrap">
+      <div class="lab" data-i18n="sec_calc_lab">03 · Interactive SaaS TCO Collapse Calculator</div>
+      <h2 style="margin-top:10px" data-i18n="sec_calc_h2">Measure your <em>Idiot Index.</em></h2>
+      <div class="calc-grid">
+        <div class="card">
+          <div class="field">
+            <label for="presetSel">Benchmark Incumbent</label>
+            <select id="presetSel">
+              <option value="500,1,0">OpenStatus Scale ($500/mo flat)</option>
+              <option value="1499,1,0">Atlassian Statuspage Enterprise ($1,499/mo flat)</option>
+              <option value="490,1,0">Svix Professional ($490/mo flat)</option>
+              <option value="995,1,0">Keygen SLA ($995/mo flat)</option>
+              <option value="16,50,1">Linear Business ($16/seat/mo x 50 seats)</option>
+              <option value="310,10,1">Datadog Pro Bundle ($310/host/mo x 10 hosts)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="incMonthly">Incumbent Price (USD / month)</label>
+            <input id="incMonthly" type="number" min="0" step="1" value="500">
+          </div>
+          <div class="field">
+            <label for="seatCount">Seats / Hosts (if per-unit)</label>
+            <input id="seatCount" type="number" min="1" step="1" value="1">
+          </div>
+          <div class="field" style="flex-direction:row;align-items:center;gap:10px">
+            <input id="perSeatChk" type="checkbox" style="width:16px;height:16px">
+            <label for="perSeatChk" style="margin:0">Multiply by seats/hosts</label>
+          </div>
+        </div>
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between">
+          <div>
+            <div class="lab">3-Year Projected Savings vs $6/mo Self-Host</div>
+            <div class="metric tnum" id="out3Yr" style="margin-top:10px">$17,784</div>
+            <div class="sub tnum" id="outMeta">Annual Incumbent: $6,000 | Clean-Room: $72 | Collapse: 98.80% | Idiot Index: 83.33x</div>
+          </div>
+          <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line2)">
+            <div class="lab">MCP Stdio Integration (Claude Code / Cursor)</div>
+            <pre class="code" style="margin-top:8px">{"mcpServers":{"fork-any-industry":{"command":"fork-any-industry-mcp"}}}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="x402">
+    <div class="wrap">
+      <div class="lab" data-i18n="sec_x402_lab">04 · Causal Bazaar Base Mainnet USDC x402 Composite Oracle</div>
+      <h2 style="margin-top:10px" data-i18n="sec_x402_h2">Six live hypergraph nodes <em>in one verified call.</em></h2>
+      <p class="lead" style="margin-top:12px" data-i18n="sec_x402_lead">
+        Composes live US-direct pricing capture, Virtual MCP RBAC audit, Lean 4 conservation Merkle verification,
+        air-gapped Daytona execution, renewal-cliff pricing calibration, and Reverse-VCG outcome escrow ($0.35 Base USDC).
+      </p>
+      <pre class="code">curl -sS -X POST https://store-v2.206.189.67.53.sslip.io/use/cleanroom_protocol_fork_equivalence_verifier_live \
+  -H "Content-Type: application/json" \
+  -d '{"inputs":{"preset":"openstatus","seat_count":25,"min_sequences":100,"include_tsa":true}}'</pre>
+    </div>
+  </section>
+
+  <section class="sec dark">
+    <div class="wrap">
+      <div class="lab" data-i18n="sec_dark_lab">05 · Custom Enterprise Migration Outcome Escrow</div>
+      <h2 style="margin-top:10px" data-i18n="sec_dark_h2">Zero-loss SaaS exit, cleared on <em>conservation math.</em></h2>
+      <p class="lead" style="margin-top:12px" data-i18n="sec_dark_lead">
+        Need a formally verified drop-in replacement for a custom internal API or $10k+/yr SaaS contract?
+        Every enterprise fork pairs 500-round differential equivalence with Exact-Fraction VCG outcome escrow.
+      </p>
+      <div class="cta-row">
+        <a href="https://github.com/pjrpjr/fork-any-industry" class="btn pri" target="_blank" rel="noopener">Inspect Source on GitHub</a>
+        <a href="https://store-v2.206.189.67.53.sslip.io/card/cleanroom_protocol_fork_equivalence_verifier_live" class="btn" target="_blank" rel="noopener">Causal Bazaar Card</a>
+        <a href="https://github.com/pjrpjr/fork-any-industry/issues/new" class="btn" target="_blank" rel="noopener">Request Custom Fork</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var pipBtn = document.getElementById("copyPipBtn");
+  var pipCmd = document.getElementById("pipCmd");
+  if (pipBtn && pipCmd) {
+    pipBtn.addEventListener("click", function () {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(pipCmd.textContent);
+        pipBtn.textContent = "Copied";
+        setTimeout(function () { pipBtn.textContent = "Copy"; }, 1400);
+      }
+    });
+  }
+  var presetSel = document.getElementById("presetSel");
+  var incEl = document.getElementById("incMonthly");
+  var seatEl = document.getElementById("seatCount");
+  var chkEl = document.getElementById("perSeatChk");
+  var out3Yr = document.getElementById("out3Yr");
+  var outMeta = document.getElementById("outMeta");
+  function recalc() {
+    var m = Math.max(0, parseFloat(incEl.value || "0"));
+    var s = Math.max(1, parseInt(seatEl.value || "1", 10));
+    var incYr = (chkEl.checked ? m * s : m) * 12;
+    var selfYr = 72;
+    var savYr = Math.max(0, incYr - selfYr);
+    var sav3 = savYr * 3;
+    var pct = incYr > 0 ? (savYr / incYr) * 100 : 0;
+    var idx = incYr / selfYr;
+    out3Yr.textContent = "$" + Math.round(sav3).toLocaleString("en-US");
+    outMeta.textContent = "Annual Incumbent: $" + Math.round(incYr).toLocaleString("en-US") +
+      " | Clean-Room: $72 | Collapse: " + pct.toFixed(2) + "% | Idiot Index: " + idx.toFixed(2) + "x";
+  }
+  if (presetSel) {
+    presetSel.addEventListener("change", function () {
+      var parts = presetSel.value.split(",");
+      incEl.value = parts[0];
+      seatEl.value = parts[1];
+      chkEl.checked = parts[2] === "1";
+      recalc();
+    });
+    incEl.addEventListener("input", recalc);
+    seatEl.addEventListener("input", recalc);
+    chkEl.addEventListener("change", recalc);
+    recalc();
+  }
+  var ZH = {
+    nav_bench: "\u57fa\u51c6\u8bc1\u660e",
+    nav_bundles: "\u5373\u7528\u66ff\u4ee3\u5305",
+    nav_api: "x402 \u63a5\u53e3",
+    nav_calc: "TCO \u8ba1\u7b97\u5668",
+    pill: "\u7eaf Python 3 \u6807\u51c6\u5e93 \u00b7 MIT \u6d01\u51c0\u5ba4 \u00b7 500/500 \u7b49\u4ef7\u9a8c\u8bc1",
+    hero_h1: "\u6d01\u51c0\u5ba4\u534f\u8bae\u5206\u53c9\u3002<br><em>\u5f7b\u5e95\u6e05\u96f6 SaaS \u9501\u6b7b\u79df\u91d1\u3002</em>",
+    cta_bundles: "\u8fd0\u884c OpenStatus / Svix / Keygen \u66ff\u4ee3\u5305",
+    cta_x402: "\u8c03\u7528 Base USDC x402 \u9884\u8a00\u673a ($0.35)"
+  };
+  var EN = {};
+  var langBtn = document.getElementById("langToggle");
+  var isZh = false;
+  if (langBtn) {
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      EN[el.getAttribute("data-i18n")] = el.innerHTML;
+    });
+    langBtn.addEventListener("click", function () {
+      isZh = !isZh;
+      langBtn.textContent = isZh ? "EN" : "ZH";
+      var map = isZh ? ZH : EN;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n");
+        if (map[k]) el.innerHTML = map[k];
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

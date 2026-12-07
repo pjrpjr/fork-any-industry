@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fork-any-industry"
+version = "1.0.0"
+description = "Zero-dependency clean-room OpenAPI/Swagger/GraphQL behavioral-equivalence compiler, active Mealy L* learner, bidirectional migrator, and TCO collapse verifier."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+authors = [{name = "pjrpjr"}]
+keywords = [
+  "openapi",
+  "graphql",
+  "clean-room",
+  "self-hosted",
+  "differential-testing",
+  "automata-learning",
+  "lstar",
+  "mcp",
+  "sqlite",
+  "tco",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Code Generators",
+]
+
+[project.urls]
+Homepage = "https://pjrpjr.github.io/fork-any-industry/"
+Repository = "https://github.com/pjrpjr/fork-any-industry"
+Issues = "https://github.com/pjrpjr/fork-any-industry/issues"
+
+[project.scripts]
+fork-any-industry = "fork_any_industry.cli:main"
+fork-any-industry-mcp = "fork_any_industry.mcp_server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  cleanroom-ci:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run isolated stdlib test suite & SPEC-003 visual guard
+        run: PYTHONPATH=src python3 -I -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Run bundled drop-in fork unit tests
+        run: |
+          for b in openstatus-cleanroom svix-cleanroom keygen-cleanroom; do
+            (cd "bundles/$b" && python3 -I -m unittest discover -s tests -v)
+          done
+      - name: Verify CLI live kernel smoke in isolated Python mode
+        run: PYTHONPATH=src python3 -I -m fork_any_industry.cli --version && PYTHONPATH=src python3 -I -m fork_any_industry.cli lstar-bench

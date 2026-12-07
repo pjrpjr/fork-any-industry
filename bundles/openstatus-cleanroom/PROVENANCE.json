@@ -1,0 +1,14 @@
+{
+  "automaton_digest": "6585ef61ee2e3c2dec7df39317628defa43af818c98234de8292f24023ccfd23",
+  "category": "incident_status_page",
+  "cleanroom_policy": "black_box_public_spec_only_zero_proprietary_code",
+  "compiled_at": "2026-12-04T11:34:50Z",
+  "license": "MIT",
+  "runtime_dependencies": [],
+  "source_sha256": "286ad3649448fbc22205b21beff49b641d7af64d08ecfe780a4d89c8eef4b836",
+  "source_url": "https://api.openstatus.dev/v1/openapi",
+  "spec_format": "openapi_3_0",
+  "spec_id": "openstatus-api-286ad364",
+  "title": "OpenStatus API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,13 @@
+# Fork-AnyIndustry
+
+> Zero-dependency clean-room OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, bidirectional SQLite WAL migrator, and SaaS TCO collapse verifier.
+
+- Homepage: https://pjrpjr.github.io/fork-any-industry/
+- Repository: https://github.com/pjrpjr/fork-any-industry
+- Install: `pip install git+https://github.com/pjrpjr/fork-any-industry.git@v1.0.0`
+- MCP Stdio Command: `fork-any-industry-mcp`
+- Live x402 Composite Oracle: https://store-v2.206.189.67.53.sslip.io/use/cleanroom_protocol_fork_equivalence_verifier_live
+- Precompiled MIT Drop-In Forks:
+  - `bundles/openstatus-cleanroom` (98.80% TCO collapse, 500/500 equivalence)
+  - `bundles/svix-cleanroom` (98.78% TCO collapse, 500/500 equivalence)
+  - `bundles/keygen-cleanroom` (99.40% TCO collapse, 500/500 equivalence)

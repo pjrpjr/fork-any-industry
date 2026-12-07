@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.pjrpjr/fork-any-industry",
+  "description": "Clean-room OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, and SaaS TCO collapse MCP server (0 dependencies).",
+  "repository": {
+    "url": "https://github.com/pjrpjr/fork-any-industry",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "fork-any-industry",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

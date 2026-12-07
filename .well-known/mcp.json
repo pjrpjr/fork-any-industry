@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2024-11-05",
+  "name": "fork-any-industry",
+  "version": "1.0.0",
+  "description": "Zero-dependency clean-room OpenAPI/GraphQL protocol compiler, Mealy L* learner, and SaaS TCO collapse MCP server.",
+  "homepage": "https://pjrpjr.github.io/fork-any-industry/",
+  "repository": "https://github.com/pjrpjr/fork-any-industry",
+  "command": "fork-any-industry-mcp",
+  "tools": [
+    "fork_industry",
+    "extract_contract",
+    "learn_protocol_lstar",
+    "analyze_tco",
+    "score_pain_signals",
+    "verify_receipt"
+  ]
+}

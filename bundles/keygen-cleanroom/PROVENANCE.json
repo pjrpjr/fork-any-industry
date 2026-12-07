@@ -1,0 +1,14 @@
+{
+  "automaton_digest": "d1653d950a3a1220599a368561cda5091b9399e7a88f576959c64849857325cd",
+  "category": "license_entitlement",
+  "cleanroom_policy": "black_box_public_spec_only_zero_proprietary_code",
+  "compiled_at": "2026-12-04T11:36:19Z",
+  "license": "MIT",
+  "runtime_dependencies": [],
+  "source_sha256": "a218a3f5dfc291f524824f4090db0811887e5214df2ce51010cb0f56ad80c1a4",
+  "source_url": "https://raw.githubusercontent.com/aminya/keygen-openapi/main/keygen-openapi.yml",
+  "spec_format": "openapi_3_1",
+  "spec_id": "keygen-api-a218a3f5",
+  "title": "Keygen API",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "automaton_digest": "2197c9b50ed6730425a61f2177f682584729b433d21b5d0693dbcbe1b54f39bd",
+  "category": "webhook_relay",
+  "cleanroom_policy": "black_box_public_spec_only_zero_proprietary_code",
+  "compiled_at": "2026-12-04T11:35:31Z",
+  "license": "MIT",
+  "runtime_dependencies": [],
+  "source_sha256": "1258632a22282c88a2862e8a91a3bfa716a61d13dae694c038a15733237cc169",
+  "source_url": "https://api.svix.com/api/v1/openapi.json",
+  "spec_format": "openapi_3_1",
+  "spec_id": "svix-api-1258632a",
+  "title": "Svix API",
+  "version": "1.960.0"
+}
