@@ -70,11 +70,19 @@ _PUBLIC_DOMAIN_VERIFICATION_KEY = hashlib.sha256(
 _PACKAGE_ROOT = pathlib.Path(__file__).resolve().parent
 _REPO_ROOT = _PACKAGE_ROOT.parents[1] if len(_PACKAGE_ROOT.parents) > 1 else _PACKAGE_ROOT
 _EXPEDITION_ROOT = _REPO_ROOT
-_REAL_SPECS_DIR = (
-    (_REPO_ROOT / "data" / "real_specs")
-    if (_REPO_ROOT / "data" / "real_specs").is_dir()
-    else (_PACKAGE_ROOT / "data" / "real_specs")
-).resolve()
+_REAL_SPECS_DIR = next(
+    (
+        cand.resolve()
+        for cand in (
+            _REPO_ROOT / "data" / "real_specs",
+            pathlib.Path.cwd() / "data" / "real_specs",
+            pathlib.Path("/app/data/real_specs"),
+            _PACKAGE_ROOT / "data" / "real_specs",
+        )
+        if cand.is_dir()
+    ),
+    (_PACKAGE_ROOT / "data" / "real_specs").resolve(),
+)
 
 _FORMULA_TRIGGERS = ("=", "+", "-", "@", "\t", "\r")
 _DOT_ESCAPE = "%2E"

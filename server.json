@@ -1,20 +1,36 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/fork-any-industry",
-  "description": "Clean-room OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, and SaaS TCO collapse MCP server (0 dependencies).",
+  "title": "Fork-AnyIndustry Clean-Room Protocol Fork & TCO Compiler",
+  "description": "Zero-dependency OpenAPI/Swagger/GraphQL compiler, active Mealy L* learner, bidirectional migrator, and SaaS TCO collapse MCP server.",
+  "version": "1.0.1",
+  "websiteUrl": "https://pjrpjr.github.io/fork-any-industry/",
   "repository": {
     "url": "https://github.com/pjrpjr/fork-any-industry",
-    "source": "github"
+    "source": "github",
+    "id": "1487141317"
   },
-  "version": "1.0.0",
   "packages": [
     {
-      "registryType": "pypi",
-      "identifier": "fork-any-industry",
-      "version": "1.0.0",
+      "registryType": "oci",
+      "identifier": "ghcr.io/pjrpjr/fork-any-industry:1.0.1",
       "transport": {
         "type": "stdio"
       }
     }
-  ]
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "zero_external_dependencies": true,
+      "tools_count": 6,
+      "tools": [
+        "fork_industry",
+        "extract_contract",
+        "learn_protocol_lstar",
+        "analyze_tco",
+        "score_pain_signals",
+        "verify_receipt"
+      ]
+    }
+  }
 }

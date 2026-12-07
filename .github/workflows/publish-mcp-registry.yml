@@ -1,0 +1,76 @@
+name: Publish GHCR OCI & Official MCP Registry
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+
+jobs:
+  publish-oci-and-registry:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run isolated stdlib test suite before publishing
+        run: PYTHONPATH=src python3 -I -W error::ResourceWarning -m unittest discover -s tests -v
+
+      - name: Log in to GitHub Container Registry (GHCR)
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract package version from server.json
+        id: meta
+        run: |
+          VERSION=$(python3 -c 'import json; print(json.load(open("server.json"))["version"])')
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build & Push ghcr.io/pjrpjr/fork-any-industry
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/pjrpjr/fork-any-industry:${{ steps.meta.outputs.version }}
+            ghcr.io/pjrpjr/fork-any-industry:latest
+
+      - name: Verify anonymous GHCR pull access
+        run: |
+          TOKEN=$(curl -fsSL "https://ghcr.io/token?scope=repository:pjrpjr/fork-any-industry:pull" | python3 -c 'import sys,json; print(json.load(sys.stdin)["token"])')
+          curl -fsSL -H "Authorization: Bearer ${TOKEN}" \
+            -H "Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.docker.distribution.manifest.v2+json" \
+            "https://ghcr.io/v2/pjrpjr/fork-any-industry/manifests/${{ steps.meta.outputs.version }}" | head -c 400
+          echo ""
+
+      - name: Install mcp-publisher v1.8.23
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.23/mcp-publisher_linux_amd64.tar.gz" -o /tmp/mcp-publisher.tar.gz
+          tar -xzf /tmp/mcp-publisher.tar.gz -C /usr/local/bin mcp-publisher
+          chmod +x /usr/local/bin/mcp-publisher
+
+      - name: Validate server.json & publish to Official MCP Registry via GitHub OIDC
+        run: |
+          mcp-publisher validate
+          mcp-publisher login github-oidc
+          mcp-publisher publish
+
+      - name: Verify live publication on registry.modelcontextprotocol.io
+        run: |
+          curl -fsSL "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/${{ steps.meta.outputs.version }}" | head -c 800
+          echo ""
