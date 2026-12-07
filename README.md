@@ -3,11 +3,15 @@
 **Zero-dependency clean-room OpenAPI / Swagger / GraphQL behavioral-equivalence compiler, active Mealy L\* state-machine learner, bidirectional SQLite WAL migrator, and verifiable SaaS TCO collapse toolkit.**
 
 [![CI](https://github.com/pjrpjr/fork-any-industry/actions/workflows/ci.yml/badge.svg)](https://github.com/pjrpjr/fork-any-industry/actions/workflows/ci.yml)
+[![Glama MCP Server](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry/badge.svg)](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry)
 [![License: MIT](https://img.shields.io/badge/License-MIT-118453.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-10110F.svg)](pyproject.toml)
 
 - **Live Portal**: [https://pjrpjr.github.io/fork-any-industry/](https://pjrpjr.github.io/fork-any-industry/)
-- **Release v1.0.0**: [https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.0](https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.0)
+- **Glama Registry & MCP Inspector**: [https://glama.ai/mcp/servers/pjrpjr/fork-any-industry](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry)
+- **Official MCP Registry**: [`io.github.pjrpjr/fork-any-industry`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.pjrpjr%2Ffork-any-industry/versions/latest)
+- **Container Image (GHCR)**: `ghcr.io/pjrpjr/fork-any-industry:1.0.2`
+- **Release v1.0.2**: [https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2](https://github.com/pjrpjr/fork-any-industry/releases/tag/v1.0.2)
 - **Live Base Mainnet USDC x402 API**: [`cleanroom_protocol_fork_equivalence_verifier_live`](https://store-v2.206.189.67.53.sslip.io/card/cleanroom_protocol_fork_equivalence_verifier_live)
 
 ---
