@@ -6,6 +6,8 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry/badge.svg)](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry)
 [![License: MIT](https://img.shields.io/badge/License-MIT-118453.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-10110F.svg)](pyproject.toml)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-fork-any-industry-54f935b1/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-fork-any-industry-54f935b1)
+
 
 - **Live Portal**: [https://pjrpjr.github.io/fork-any-industry/](https://pjrpjr.github.io/fork-any-industry/)
 - **Glama Registry & MCP Inspector**: [https://glama.ai/mcp/servers/pjrpjr/fork-any-industry](https://glama.ai/mcp/servers/pjrpjr/fork-any-industry)
